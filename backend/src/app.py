@@ -218,12 +218,12 @@ async def get_tasks(
 
 
 @app.get("/tasks/{task_id}", response_model=Task)
-async def get_task(task_id: int, db:Session = Depends(get_db)) -> Task:
+async def get_task(task_id: str, db:Session = Depends(get_db)) -> Task:
     """Get a single task by ID."""
     task = db.query(TaskModel).filter(TaskModel.id == task_id).first()
     if not task:
         raise HTTPException(status_code=404, detail=f"Task {task_id} not found")
-    return tasks_db[task_id]
+    return task 
 
 
 @app.post("/tasks", response_model=Task, status_code=201)
